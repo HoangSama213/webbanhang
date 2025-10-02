@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+{% block body_block %}
+
+<section id="portfolio-details" class="portfolio-details section">
+
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Portfolio Details</h2>
+    <p>Chi tiết dự án của chúng tôi</p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    {% if accPortfolioDetail %}
+    <div class="row gy-4">
+      <!-- Ảnh lớn + slider -->
+      <div class="col-lg-8">
+        <div class="portfolio-details-slider swiper init-swiper">
+          <div class="swiper-wrapper align-items-center">
+            <div class="swiper-slide">
+              <img src="/{{ accPortfolioDetail.image }}" alt="{{ accPortfolioDetail.name }}">
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+
+      <!-- Thông tin -->
+      <div class="col-lg-4">
+        <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+          <h3>Project information</h3>
+          <ul>
+            <li><strong>Category</strong>: {{ accPortfolioDetail.category|default:"N/A" }}</li>
+            <li><strong>Client</strong>: {{ accPortfolioDetail.client|default:"Updating..." }}</li>
+            <li><strong>Project date</strong>: {{ accPortfolioDetail.date|default:"Updating..." }}</li>
+            <li><strong>Project URL</strong>:
+              {% if accPortfolioDetail.url %}
+                <a href="{{ accPortfolioDetail.url }}" target="_blank">{{ accPortfolioDetail.url }}</a>
+              {% else %}
+                Updating...
+              {% endif %}
+            </li>
+          </ul>
+        </div>
+        <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+          <h2>{{ accPortfolioDetail.name }}</h2>
+          <p>{{ accPortfolioDetail.description }}</p>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Danh sách các sản phẩm khác -->
+<section id="related-portfolio" class="portfolio section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Những tin khác</h2>
+  </div>
+  <div class="container">
+    <div class="row gy-4">
+      {% for item in otherPortfolios %}
+      <div class="col-lg-4 col-md-6 portfolio-item">
+        <img src="/{{ item.image }}" class="img-fluid" alt="{{ item.name }}">
+        <div class="portfolio-info">
+          <h4>{{ item.name }}</h4>
+          <p>{{ item.description|truncatewords:10 }}</p>
+          <a href="{% url 'portfolio_detail' pk=item.pk %}" class="details-link">
+            <i class="bi bi-link-45deg"></i>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+ <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js'%}"></script>
+  <script src="{% static 'vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'vendor/waypoints/noframework.waypoints.js' %}"></script>
+  <script src="{% static 'vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'js/main.js' %}"></script>
+{% endblock %}
